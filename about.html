@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7bdc7">
+  <title>About SugaRush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="index.html" aria-label="SugaRush home">
+      <img src="picture/LOGO.PNG" alt="SugaRush">
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul id="navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="desktop-cart"><a href="cart.html" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="mobile-cart" href="cart.html" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro about-intro" aria-labelledby="about-title">
+      <p class="eyebrow">Our story</p>
+      <h1 id="about-title">A sweet idea from two friends</h1>
+      <p>SugaRush was started by two friends, Ace and AJ. They love ice cream and wanted to make it more affordable for students.</p>
+      <p>Students often say the weather is too hot, treats are too pricey, or there isn’t enough ice cream. SugaRush grew from a simple idea: create a welcoming place where students can enjoy a treat, spend time with friends, study, and recharge.</p>
+    </section>
+
+    <section class="section mission" aria-labelledby="mission-title">
+      <p class="eyebrow">What matters to us</p>
+      <h2 id="mission-title">Our mission</h2>
+      <p>We want to give students a safe and welcoming place to enjoy ice cream, spend time together, and keep moving toward their goals.</p>
+    </section>
+
+    <section class="section team" aria-labelledby="team-title">
+      <p class="eyebrow">Meet the Rushers</p>
+      <h2 id="team-title">The people behind SugaRush</h2>
+      <img class="team-photo" src="picture/meet the rushers.png" alt="SugaRush co-founders Ace and AJ" loading="lazy">
+
+      <div class="team-grid">
+        <article class="team-member">
+          <h3>Bernadette Pauleen V. Vegas</h3>
+          <p class="team-role">Ace · Co-founder</p>
+          <p>Ace works on illustration and layout. She developed the first drafts of the website design and visual assets, and helped build the site’s basic HTML and CSS.</p>
+
+          <h4>What inspired the logo?</h4>
+          <p>Ace drew inspiration from the logos of S&R and Baskin-Robbins, then gave SugaRush a softer, more playful look. The pastel palette is designed to feel fun while still standing out on the tubs.</p>
+
+          <h4>What inspired the name?</h4>
+          <p>The name was inspired by a song with the same title. Ace also wanted to keep the word “rush” because sweets bring her a rush of comfort and joy. Ice cream has always been a favorite, whether store-bought or homemade.</p>
+        </article>
+
+        <article class="team-member">
+          <h3>Anne Juliet C. Dela Torre</h3>
+          <p class="team-role">AJ · Co-founder</p>
+          <p>AJ handles deliveries and helps maintain the website, making sure the site and delivery process run smoothly.</p>
+
+          <h4>What inspired the website?</h4>
+          <p>AJ took inspiration from Baskin-Robbins, Skinny Cow, and Sebastian’s Ice Cream.</p>
+
+          <h4>What makes the website stand out?</h4>
+          <p>SugaRush brings its own playful, pastel style to the ice cream experience, with a focus on student-friendly treats and a welcoming atmosphere.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> SugaRush. Made for sweet moments.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const nav = document.getElementById('site-nav');
+      const toggle = document.getElementById('menu-toggle');
+      const mobileLayout = window.matchMedia('(max-width: 920px)');
+
+      function setMenuOpen(isOpen) {
+        nav.classList.toggle('is-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        toggle.innerHTML = `<i class="fas ${isOpen ? 'fa-times' : 'fa-bars'}" aria-hidden="true"></i>`;
+      }
+
+      toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a') && mobileLayout.matches) setMenuOpen(false);
+      });
+      document.addEventListener('click', (event) => {
+        if (mobileLayout.matches && !header.contains(event.target)) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          toggle.focus();
+        }
+      });
+      mobileLayout.addEventListener('change', () => setMenuOpen(false));
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+  <script>
+(() => {
+  const storageKey = 'sugarush-cart-v1';
+  const cartItems = document.getElementById('cart-items');
+  const cartEmpty = document.getElementById('cart-empty');
+  const cartActions = document.getElementById('cart-actions');
+  const cartCount = document.getElementById('cart-total-count');
+  const checkoutNote = document.getElementById('checkout-note');
+  const cartStatus = document.getElementById('cart-status');
+
+  function readCart() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (!Array.isArray(saved)) return [];
+      return saved.filter((item) => (
+        item && typeof item.id === 'string' && typeof item.name === 'string' &&
+        typeof item.image === 'string' && Number.isInteger(item.quantity) && item.quantity > 0
+      ));
+    } catch {
+      return [];
+    }
+  }
+
+  function itemCount(cart) {
+    return cart.reduce((total, item) => total + item.quantity, 0);
+  }
+
+  function updateCartLinks(cart) {
+    const count = itemCount(cart);
+    document.querySelectorAll('a[href$="cart.html"]').forEach((link) => {
+      let badge = link.querySelector('.cart-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'cart-count';
+        link.append(badge);
+      }
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+      link.setAttribute('aria-label', count === 1 ? 'Shopping cart, 1 item' : `Shopping cart, ${count} items`);
+    });
+  }
+
+  function saveCart(cart) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cart));
+      updateCartLinks(cart);
+      renderCart(cart);
+      if (cartStatus) cartStatus.textContent = '';
+      return true;
+    } catch {
+      if (cartStatus) cartStatus.textContent = 'Your browser could not save the cart. Please enable site storage and try again.';
+      return false;
+    }
+  }
+
+  function makeButton(label, action, id, extraClass = '') {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `cart-control ${extraClass}`.trim();
+    button.dataset.action = action;
+    button.dataset.productId = id;
+    button.setAttribute('aria-label', label);
+    button.textContent = action === 'remove' ? 'Remove' : action === 'increase' ? '+' : '−';
+    return button;
+  }
+
+  function renderCart(cart = readCart()) {
+    if (!cartItems) return;
+    cartItems.replaceChildren();
+    const hasItems = cart.length > 0;
+    cartEmpty.hidden = hasItems;
+    cartActions.hidden = !hasItems;
+    checkoutNote.hidden = !hasItems;
+
+    if (!hasItems) return;
+
+    cart.forEach((item) => {
+      const row = document.createElement('article');
+      row.className = 'cart-item';
+
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = '';
+      image.loading = 'lazy';
+
+      const details = document.createElement('div');
+      details.className = 'cart-item-details';
+      const name = document.createElement('h2');
+      name.textContent = item.name;
+      const unit = document.createElement('p');
+      unit.textContent = 'Ice cream tub';
+      details.append(name, unit);
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-item-controls';
+      const quantity = document.createElement('span');
+      quantity.className = 'cart-quantity';
+      quantity.textContent = `Qty: ${item.quantity}`;
+      controls.append(
+        makeButton(`Decrease ${item.name} quantity`, 'decrease', item.id),
+        quantity,
+        makeButton(`Increase ${item.name} quantity`, 'increase', item.id),
+        makeButton(`Remove ${item.name} from cart`, 'remove', item.id, 'remove-item')
+      );
+      row.append(image, details, controls);
+      cartItems.append(row);
+    });
+
+    const count = itemCount(cart);
+    cartCount.textContent = `${count} ${count === 1 ? 'item' : 'items'} in your cart`;
+  }
+
+  document.addEventListener('click', (event) => {
+    const addButton = event.target.closest('.add-to-cart');
+    if (addButton) {
+      const product = addButton.closest('.product-card');
+      const name = product?.querySelector('.product-info h3')?.textContent.trim();
+      const image = product?.querySelector('img')?.getAttribute('src');
+      if (!name || !image) return;
+
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const cart = readCart();
+      const existing = cart.find((item) => item.id === id);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id, name, image, quantity: 1 });
+
+      if (saveCart(cart)) {
+        const info = product.querySelector('.product-info');
+        let feedback = info.querySelector('.cart-feedback');
+        if (!feedback) {
+          feedback = document.createElement('p');
+          feedback.className = 'cart-feedback';
+          feedback.setAttribute('role', 'status');
+          feedback.setAttribute('aria-live', 'polite');
+          info.append(feedback);
+        }
+        feedback.textContent = `${name} added to your cart.`;
+      }
+      return;
+    }
+
+    const cartButton = event.target.closest('.cart-control');
+    if (!cartButton) return;
+    const cart = readCart();
+    const item = cart.find((entry) => entry.id === cartButton.dataset.productId);
+    if (!item) return;
+
+    if (cartButton.dataset.action === 'increase') item.quantity += 1;
+    if (cartButton.dataset.action === 'decrease') item.quantity = Math.max(1, item.quantity - 1);
+    if (cartButton.dataset.action === 'remove') cart.splice(cart.indexOf(item), 1);
+    saveCart(cart);
+  });
+
+  document.getElementById('clear-cart')?.addEventListener('click', () => saveCart([]));
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey) {
+      const cart = readCart();
+      updateCartLinks(cart);
+      renderCart(cart);
+    }
+  });
+
+  const cart = readCart();
+  updateCartLinks(cart);
+  renderCart(cart);
+})();
+
+  </script>
+</body>
+</html>

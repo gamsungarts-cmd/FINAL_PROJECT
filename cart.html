@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7bdc7">
+  <title>Your Cart | SugaRush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="index.html" aria-label="SugaRush home">
+      <img src="picture/LOGO.PNG" alt="SugaRush">
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul id="navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="desktop-cart"><a class="active" href="cart.html" aria-current="page" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="mobile-cart active" href="cart.html" aria-current="page" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro cart-intro" aria-labelledby="cart-title">
+      <p class="eyebrow">Almost time to chill</p>
+      <h1 id="cart-title">Your cart</h1>
+      <p>Review your favorite flavors and choose how many tubs you’d like.</p>
+    </section>
+
+    <section class="section cart-section" aria-label="Cart contents">
+      <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+      <div class="cart-items" id="cart-items"></div>
+      <template id="cart-row-template">
+        <article class="cart-item">
+          <img alt="">
+          <div class="cart-item-details">
+            <h2></h2>
+            <p>Ice cream tub</p>
+          </div>
+          <div class="cart-item-controls">
+            <button class="cart-control" type="button" data-action="decrease">−</button>
+            <span class="cart-quantity"></span>
+            <button class="cart-control" type="button" data-action="increase">+</button>
+            <button class="cart-control remove-item" type="button" data-action="remove">Remove</button>
+          </div>
+        </article>
+      </template>
+      <div class="cart-empty" id="cart-empty" hidden>
+        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+        <h2>Your cart is empty</h2>
+        <p>Pick a flavor to get started.</p>
+        <a class="button-link" href="index.html#collections">Rushies’ Favorites</a>
+        <a class="button-link" href="shop.html">Browse For More</a>
+      </div>
+      <div class="cart-actions" id="cart-actions" hidden>
+        <p class="cart-total-count" id="cart-total-count"></p>
+        <button class="text-button" id="clear-cart" type="button">Clear cart</button>
+      </div>
+      <aside class="checkout-note" id="checkout-note" hidden>
+        <h2>Ready to order?</h2>
+        <p>Online payment isn’t set up yet. Contact SugaRush to arrange pickup or delivery.</p>
+        <a class="button-link" href="contact.html">Contact us</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> SugaRush. Made for sweet moments.</p>
+  </footer>
+
+  <script>
+    // Load the saved cart, or start with an empty one.
+    var cartKey = "sugarush-cart-v1";
+    var cart = [];
+
+    try {
+      cart = JSON.parse(localStorage.getItem(cartKey) || "[]");
+    } catch (error) {
+      cart = [];
+    }
+
+    // Mobile menu
+    var menu = document.getElementById("site-nav");
+    var menuButton = document.getElementById("menu-toggle");
+
+    menuButton.addEventListener("click", function () {
+      var menuIsOpen = menu.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", menuIsOpen);
+    });
+
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        menu.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Keep the number beside the cart icon up to date.
+    function updateCartBadge() {
+      var total = 0;
+      var links = document.querySelectorAll('a[href$="cart.html"]');
+
+      for (var i = 0; i < cart.length; i++) {
+        total += cart[i].quantity;
+      }
+
+      for (var j = 0; j < links.length; j++) {
+        var badge = links[j].querySelector(".cart-count");
+
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "cart-count";
+          links[j].appendChild(badge);
+        }
+
+        badge.textContent = total;
+        badge.hidden = total === 0;
+        links[j].setAttribute("aria-label", "Shopping cart, " + total + " items");
+      }
+    }
+
+    // Display cart items, when this is the cart page.
+    function showCart() {
+      var list = document.getElementById("cart-items");
+      if (!list) return;
+
+      var emptyMessage = document.getElementById("cart-empty");
+      var cartActions = document.getElementById("cart-actions");
+      var checkoutNote = document.getElementById("checkout-note");
+      var totalText = document.getElementById("cart-total-count");
+      var template = document.getElementById("cart-row-template");
+      var total = 0;
+
+      list.innerHTML = "";
+
+      for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        var row = template.content.cloneNode(true);
+        total += item.quantity;
+
+        row.querySelector("img").src = item.image;
+        row.querySelector("h2").textContent = item.name;
+        row.querySelector(".cart-quantity").textContent = "Qty: " + item.quantity;
+
+        var buttons = row.querySelectorAll(".cart-control");
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].setAttribute("data-item-number", i);
+        }
+
+        buttons[0].setAttribute("aria-label", "Decrease " + item.name + " quantity");
+        buttons[1].setAttribute("aria-label", "Increase " + item.name + " quantity");
+        buttons[2].setAttribute("aria-label", "Remove " + item.name + " from cart");
+        list.appendChild(row);
+      }
+
+      emptyMessage.hidden = cart.length > 0;
+      cartActions.hidden = cart.length === 0;
+      checkoutNote.hidden = cart.length === 0;
+      totalText.textContent = total + (total === 1 ? " item in your cart" : " items in your cart");
+    }
+
+    // Save the cart and refresh the page.
+    function saveCart() {
+      try {
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+      } catch (error) {
+        var status = document.getElementById("cart-status");
+        if (status) status.textContent = "The cart could not be saved in this browser.";
+      }
+
+      updateCartBadge();
+      showCart();
+    }
+
+    // Add a product when its button is clicked.
+    var addButtons = document.querySelectorAll(".product-card .add-to-cart");
+
+    for (var i = 0; i < addButtons.length; i++) {
+      addButtons[i].addEventListener("click", function () {
+        var product = this.closest(".product-card");
+        var name = product.querySelector("h3").textContent.trim();
+        var image = product.querySelector("img").getAttribute("src");
+        var id = name.toLowerCase().replace(/ /g, "-");
+        var foundIndex = -1;
+
+        for (var j = 0; j < cart.length; j++) {
+          if (cart[j].id === id) foundIndex = j;
+        }
+
+        if (foundIndex >= 0) {
+          cart[foundIndex].quantity++;
+        } else {
+          cart.push({ id: id, name: name, image: image, quantity: 1 });
+        }
+
+        saveCart();
+
+        var message = product.querySelector(".cart-feedback");
+        if (!message) {
+          message = document.createElement("p");
+          message.className = "cart-feedback";
+          product.querySelector(".product-info").appendChild(message);
+        }
+        message.textContent = name + " added to your cart.";
+      });
+    }
+
+    // Change a quantity or remove a product.
+    var list = document.getElementById("cart-items");
+
+    if (list) {
+      list.addEventListener("click", function (event) {
+        var button = event.target.closest(".cart-control");
+        if (!button) return;
+
+        var itemNumber = Number(button.getAttribute("data-item-number"));
+        var action = button.getAttribute("data-action");
+
+        if (action === "increase") cart[itemNumber].quantity++;
+        if (action === "decrease" && cart[itemNumber].quantity > 1) cart[itemNumber].quantity--;
+        if (action === "remove") cart.splice(itemNumber, 1);
+
+        saveCart();
+      });
+    }
+
+    // Clear every item from the cart.
+    var clearButton = document.getElementById("clear-cart");
+    if (clearButton) {
+      clearButton.addEventListener("click", function () {
+        cart = [];
+        saveCart();
+      });
+    }
+
+    var year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    updateCartBadge();
+    showCart();
+  </script>
+</body>
+</html>

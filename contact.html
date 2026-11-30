@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7bdc7">
+  <title>Contact SugaRush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="index.html" aria-label="SugaRush home">
+      <img src="picture/LOGO.PNG" alt="SugaRush">
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul id="navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li class="desktop-cart"><a href="cart.html" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="mobile-cart" href="cart.html" aria-label="Shopping cart"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro contact-intro" aria-labelledby="contact-title">
+      <p class="eyebrow">We’d love to hear from you</p>
+      <h1 id="contact-title">Contact SugaRush</h1>
+      <p>Ask us a question about our treats, pickup, or delivery. We look forward to serving you.</p>
+    </section>
+
+    <section class="section contact-layout" aria-label="Contact details and message form">
+      <aside class="contact-details">
+        <h2>Visit or email us</h2>
+        <div class="hours">
+          <h3>Opening hours</h3>
+          <p><strong>Monday–Friday:</strong> 9:00 a.m.–5:00 p.m.</p>
+          <p><strong>Saturday–Sunday:</strong> 10:00 a.m.–3:00 p.m.</p>
+          <p><strong>Holidays:</strong> Hours vary; usual hours are 11:00 a.m.–4:00 p.m.</p>
+        </div>
+        <div class="contact-email-block">
+          <h3>Email</h3>
+          <a href="mailto:SugaRush@example.com">SugaRush@example.com</a>
+        </div>
+      </aside>
+
+      <section class="contact-form-wrap" aria-labelledby="message-title">
+        <h2 id="message-title">Send us a message</h2>
+        <form class="contact-form" id="contact-form">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button class="add-to-cart" type="submit">Prepare email</button>
+          <p class="form-note" id="form-note">Your email app will open with your message ready to send.</p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> SugaRush. Made for sweet moments.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const nav = document.getElementById('site-nav');
+      const toggle = document.getElementById('menu-toggle');
+      const mobileLayout = window.matchMedia('(max-width: 920px)');
+
+      function setMenuOpen(isOpen) {
+        nav.classList.toggle('is-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        toggle.innerHTML = `<i class="fas ${isOpen ? 'fa-times' : 'fa-bars'}" aria-hidden="true"></i>`;
+      }
+
+      toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a') && mobileLayout.matches) setMenuOpen(false);
+      });
+      document.addEventListener('click', (event) => {
+        if (mobileLayout.matches && !header.contains(event.target)) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          toggle.focus();
+        }
+      });
+      mobileLayout.addEventListener('change', () => setMenuOpen(false));
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const subject = `SugaRush inquiry from ${fields.get('name')}`;
+        const body = `Name: ${fields.get('name')}\nEmail: ${fields.get('email')}\n\n${fields.get('message')}`;
+        window.location.href = `mailto:SugaRush@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    })();
+  </script>
+  <script>
+(() => {
+  const storageKey = 'sugarush-cart-v1';
+  const cartItems = document.getElementById('cart-items');
+  const cartEmpty = document.getElementById('cart-empty');
+  const cartActions = document.getElementById('cart-actions');
+  const cartCount = document.getElementById('cart-total-count');
+  const checkoutNote = document.getElementById('checkout-note');
+  const cartStatus = document.getElementById('cart-status');
+
+  function readCart() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (!Array.isArray(saved)) return [];
+      return saved.filter((item) => (
+        item && typeof item.id === 'string' && typeof item.name === 'string' &&
+        typeof item.image === 'string' && Number.isInteger(item.quantity) && item.quantity > 0
+      ));
+    } catch {
+      return [];
+    }
+  }
+
+  function itemCount(cart) {
+    return cart.reduce((total, item) => total + item.quantity, 0);
+  }
+
+  function updateCartLinks(cart) {
+    const count = itemCount(cart);
+    document.querySelectorAll('a[href$="cart.html"]').forEach((link) => {
+      let badge = link.querySelector('.cart-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'cart-count';
+        link.append(badge);
+      }
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+      link.setAttribute('aria-label', count === 1 ? 'Shopping cart, 1 item' : `Shopping cart, ${count} items`);
+    });
+  }
+
+  function saveCart(cart) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cart));
+      updateCartLinks(cart);
+      renderCart(cart);
+      if (cartStatus) cartStatus.textContent = '';
+      return true;
+    } catch {
+      if (cartStatus) cartStatus.textContent = 'Your browser could not save the cart. Please enable site storage and try again.';
+      return false;
+    }
+  }
+
+  function makeButton(label, action, id, extraClass = '') {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `cart-control ${extraClass}`.trim();
+    button.dataset.action = action;
+    button.dataset.productId = id;
+    button.setAttribute('aria-label', label);
+    button.textContent = action === 'remove' ? 'Remove' : action === 'increase' ? '+' : '−';
+    return button;
+  }
+
+  function renderCart(cart = readCart()) {
+    if (!cartItems) return;
+    cartItems.replaceChildren();
+    const hasItems = cart.length > 0;
+    cartEmpty.hidden = hasItems;
+    cartActions.hidden = !hasItems;
+    checkoutNote.hidden = !hasItems;
+
+    if (!hasItems) return;
+
+    cart.forEach((item) => {
+      const row = document.createElement('article');
+      row.className = 'cart-item';
+
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = '';
+      image.loading = 'lazy';
+
+      const details = document.createElement('div');
+      details.className = 'cart-item-details';
+      const name = document.createElement('h2');
+      name.textContent = item.name;
+      const unit = document.createElement('p');
+      unit.textContent = 'Ice cream tub';
+      details.append(name, unit);
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-item-controls';
+      const quantity = document.createElement('span');
+      quantity.className = 'cart-quantity';
+      quantity.textContent = `Qty: ${item.quantity}`;
+      controls.append(
+        makeButton(`Decrease ${item.name} quantity`, 'decrease', item.id),
+        quantity,
+        makeButton(`Increase ${item.name} quantity`, 'increase', item.id),
+        makeButton(`Remove ${item.name} from cart`, 'remove', item.id, 'remove-item')
+      );
+      row.append(image, details, controls);
+      cartItems.append(row);
+    });
+
+    const count = itemCount(cart);
+    cartCount.textContent = `${count} ${count === 1 ? 'item' : 'items'} in your cart`;
+  }
+
+  document.addEventListener('click', (event) => {
+    const addButton = event.target.closest('.add-to-cart');
+    if (addButton) {
+      const product = addButton.closest('.product-card');
+      const name = product?.querySelector('.product-info h3')?.textContent.trim();
+      const image = product?.querySelector('img')?.getAttribute('src');
+      if (!name || !image) return;
+
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const cart = readCart();
+      const existing = cart.find((item) => item.id === id);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id, name, image, quantity: 1 });
+
+      if (saveCart(cart)) {
+        const info = product.querySelector('.product-info');
+        let feedback = info.querySelector('.cart-feedback');
+        if (!feedback) {
+          feedback = document.createElement('p');
+          feedback.className = 'cart-feedback';
+          feedback.setAttribute('role', 'status');
+          feedback.setAttribute('aria-live', 'polite');
+          info.append(feedback);
+        }
+        feedback.textContent = `${name} added to your cart.`;
+      }
+      return;
+    }
+
+    const cartButton = event.target.closest('.cart-control');
+    if (!cartButton) return;
+    const cart = readCart();
+    const item = cart.find((entry) => entry.id === cartButton.dataset.productId);
+    if (!item) return;
+
+    if (cartButton.dataset.action === 'increase') item.quantity += 1;
+    if (cartButton.dataset.action === 'decrease') item.quantity = Math.max(1, item.quantity - 1);
+    if (cartButton.dataset.action === 'remove') cart.splice(cart.indexOf(item), 1);
+    saveCart(cart);
+  });
+
+  document.getElementById('clear-cart')?.addEventListener('click', () => saveCart([]));
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey) {
+      const cart = readCart();
+      updateCartLinks(cart);
+      renderCart(cart);
+    }
+  });
+
+  const cart = readCart();
+  updateCartLinks(cart);
+  renderCart(cart);
+})();
+
+  </script>
+</body>
+</html>
