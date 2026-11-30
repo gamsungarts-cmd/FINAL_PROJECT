@@ -139,7 +139,7 @@ button {
   align-items: flex-start;
   justify-content: center;
   padding: 64px max(24px, calc((100% - var(--content-width)) / 2));
-  background: #463a3b url("picture/temporary_banner.jpg") no-repeat center / cover;
+  background: #463a3b url("Pictures/temporary_banner.jpg") no-repeat center / cover;
   color: #302d2d;
 }
 
@@ -371,7 +371,7 @@ a:focus-visible {
   padding: clamp(28px, 6vw, 64px);
   border: 2px solid #f1b4cb;
   border-radius: 20px;
-  background: #fff7fa url("picture/cover.png") center / cover;
+  background: #fff7fa url("Pictures/cover.jpg") center / cover;
 }
 
 .latest-card h2 {
@@ -900,3 +900,4 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
